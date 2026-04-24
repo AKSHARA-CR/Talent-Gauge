@@ -1,0 +1,12 @@
+{
+  "python": ["python3", "py"],
+  "nlp": ["natural language processing"],
+  "machine learning": ["ml"],
+  "ai": ["artificial intelligence"],
+  "sql": ["structured query language"],
+  "docker": ["containers"],
+  "aws": ["amazon web services"],
+  "scikit-learn": ["sklearn"],
+  "a/b testing": ["ab testing", "split testing"],
+  "feature engineering": ["feature creation"]
+}

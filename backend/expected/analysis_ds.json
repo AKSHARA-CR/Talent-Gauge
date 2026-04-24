@@ -1,0 +1,43 @@
+{
+  "overall_score": 78,
+  "breakdown": {
+    "keywords": 82,
+    "formatting": 90,
+    "readability": 70,
+    "experience_relevance": 75,
+    "extras": 60
+  },
+  "found_keywords": [
+    "python",
+    "sql",
+    "machine learning",
+    "scikit-learn",
+    "docker",
+    "aws",
+    "a/b testing",
+    "feature engineering"
+  ],
+  "missing_keywords_must": [
+    "statistics",
+    "model deployment"
+  ],
+  "missing_keywords_nice": [
+    "airflow",
+    "tableau",
+    "nlp"
+  ],
+  "format_alerts": [],
+  "readability": {"flesch": 58.2, "grade_level": 9.1},
+  "grammar": {"issues": []},
+  "section_map": {"Summary": "...", "Experience": "...", "Skills": "..."},
+  "recommendations": {
+    "keyword_additions": [
+      "Add 'statistics' explicitly under Skills and mention hypothesis testing.",
+      "Include 'model deployment' phrasing in Experience bullet."
+    ],
+    "section_fixes": [],
+    "bullet_rewrites": [
+      "Deployed ML models to production (AWS, Docker), reducing inference latency by 30% and supporting ~2M monthly predictions."
+    ]
+  }
+}

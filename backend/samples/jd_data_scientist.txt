@@ -1,0 +1,1 @@
+We need a Data Scientist with 3+ years experience. Must-have: Python, SQL, statistics, machine learning, model deployment, scikit-learn. Nice-to-have: NLP, AWS, Docker, Airflow, Tableau. Role phrases: A/B testing, feature engineering, experiment design, business stakeholder communication.

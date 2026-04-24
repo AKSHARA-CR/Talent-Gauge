@@ -1,0 +1,293 @@
+================================================================================
+  ATS RESUME ANALYZER - BACKEND SETUP & RUN GUIDE
+================================================================================
+
+📋 TABLE OF CONTENTS
+--------------------
+1. Prerequisites
+2. First-Time Setup (One-Time Only)
+3. Running the Backend Server
+4. Troubleshooting
+5. What the Backend Does
+
+================================================================================
+1. PREREQUISITES
+================================================================================
+
+✅ Python 3.11 or higher installed
+   - Check version: python --version
+   - Your current version: Python 3.14
+
+✅ Internet connection (for downloading packages)
+
+✅ Command Prompt or PowerShell access
+
+================================================================================
+2. FIRST-TIME SETUP (ONE-TIME ONLY)
+================================================================================
+
+Step 1: Open Command Prompt or PowerShell
+-----------------------------------------
+- Press Windows Key + R
+- Type: cmd  (or powershell)
+- Press Enter
+
+Step 2: Navigate to Project Directory
+-------------------------------------
+cd C:\Users\TheActivist\Desktop\Gauge\Talent-Gauge-YT
+
+Step 3: Install Backend Dependencies
+------------------------------------
+Copy and paste this command:
+
+python -m pip install fastapi==0.116.1 uvicorn==0.30.1 python-multipart==0.0.9 pydantic==2.9.2 pdfminer.six==20231228 python-docx==1.1.2 httpx==0.27.2
+
+Wait for installation to complete (may take 1-2 minutes)
+
+✅ You're done with setup! This only needs to be done once.
+
+================================================================================
+3. RUNNING THE BACKEND SERVER
+================================================================================
+
+Option A: Using the Automated Batch Script (RECOMMENDED)
+--------------------------------------------------------
+1. Navigate to project folder in File Explorer:
+   C:\Users\TheActivist\Desktop\Gauge\Talent-Gauge-YT
+
+2. Double-click: start_ats_backend.bat
+
+3. A terminal window will open showing:
+   ✓ INFO: Uvicorn running on http://127.0.0.1:8000
+   ✓ INFO: Application startup complete
+
+4. Keep this window open while using the app
+
+5. To stop: Press Ctrl+C in the terminal window
+
+
+Option B: Manual Command (Alternative)
+---------------------------------------
+1. Open Command Prompt/PowerShell
+
+2. Navigate to project:
+   cd C:\Users\TheActivist\Desktop\Gauge\Talent-Gauge-YT
+
+3. Run this command:
+   python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+
+4. You should see:
+   INFO: Uvicorn running on http://127.0.0.1:8000
+   INFO: Application startup complete
+
+5. Keep terminal open while using the app
+
+6. To stop: Press Ctrl+C
+
+
+================================================================================
+4. RUNNING THE COMPLETE APPLICATION
+================================================================================
+
+Step 1: Start Backend (Choose Option A or B above)
+--------------------------------------------------
+✓ Backend running on http://127.0.0.1:8000
+
+Step 2: Start Frontend
+----------------------
+1. Open a NEW terminal window (don't close backend!)
+
+2. Navigate to project:
+   cd C:\Users\TheActivist\Desktop\Gauge\Talent-Gauge-YT
+
+3. Run:
+   npm run dev
+
+4. You should see:
+   ➜ Local: http://localhost:8080/  (or 8081 if 8080 is busy)
+
+Step 3: Use the Application
+---------------------------
+1. Open browser and go to: http://localhost:8080 (or the port shown)
+
+2. Click on "ATS Resume Analyzer"
+
+3. Upload your resume (PDF or DOCX)
+
+4. Optionally paste a job description
+
+5. Click "Analyze Resume"
+
+6. Get REAL analysis results! 🎉
+
+
+================================================================================
+5. TROUBLESHOOTING
+================================================================================
+
+Problem: "No module named uvicorn"
+----------------------------------
+Solution: Run the installation command from Step 3 in First-Time Setup
+
+
+Problem: "Port 8000 already in use"
+-----------------------------------
+Solution: 
+- Another program is using port 8000
+- Option 1: Close other programs and try again
+- Option 2: Change port in command:
+  python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8001 --reload
+  (Also update vite.config.ts to proxy to port 8001)
+
+
+Problem: "404 Not Found" when analyzing resume
+----------------------------------------------
+Solution: Backend might not be running
+- Check terminal window - you should see "Uvicorn running"
+- Restart backend server
+
+
+Problem: Backend window closes immediately
+------------------------------------------
+Solution: 
+- Open Command Prompt manually first
+- Navigate to project folder
+- Run command manually to see error messages
+
+
+Problem: "ModuleNotFoundError" for other packages
+-------------------------------------------------
+Solution: Reinstall all dependencies:
+python -m pip install --force-reinstall -r backend\requirements.txt
+
+
+================================================================================
+6. WHAT THE BACKEND DOES (Under the Hood)
+================================================================================
+
+When you upload a resume, the backend:
+
+1. 📄 PARSES YOUR DOCUMENT
+   - Extracts text from PDF (using pdfminer.six)
+   - Extracts text from DOCX (using python-docx)
+   - Cleans and normalizes the text
+
+2. 🔍 DETECTS SECTIONS
+   - Identifies: Summary, Experience, Skills, Education, Projects, etc.
+   - Uses regex pattern matching and ML heuristics
+
+3. 🎯 KEYWORD MATCHING
+   - Extracts keywords from job description
+   - Finds matching keywords in your resume
+   - Identifies missing critical keywords
+   - Identifies missing nice-to-have keywords
+
+4. 📊 SCORING & ANALYSIS
+   - Keyword Coverage Score (0-100)
+   - Formatting Score (structure, sections)
+   - Readability Score (Flesch reading ease)
+   - Experience Relevance Score
+   - Extras Score (projects, certifications)
+   - Overall ATS Score (weighted average)
+
+5. ✍️ GRAMMAR & READABILITY
+   - Calculates Flesch reading ease score
+   - Determines grade level
+   - Checks for common grammar issues
+
+6. 💡 RECOMMENDATIONS
+   - Suggests keywords to add
+   - Identifies missing sections
+   - Provides bullet point examples
+
+All of this happens in REAL-TIME with YOUR actual resume content!
+No fake data, no mock results - 100% genuine analysis! 🔥
+
+
+================================================================================
+7. BACKEND API ENDPOINTS
+================================================================================
+
+The backend provides these API endpoints:
+
+POST /analyze
+-------------
+- Analyzes a single resume
+- Accepts: PDF or DOCX file + optional job description
+- Returns: Complete analysis with scores and recommendations
+
+POST /batch/analyze
+------------------
+- Analyzes multiple resumes at once
+- Accepts: ZIP file containing multiple resumes + job description
+- Returns: Analysis for each resume + summary statistics
+
+GET /docs
+---------
+- Interactive API documentation (Swagger UI)
+- Visit: http://127.0.0.1:8000/docs
+- Test endpoints directly in browser
+
+
+================================================================================
+8. QUICK REFERENCE - COMMON COMMANDS
+================================================================================
+
+Install Dependencies:
+python -m pip install -r backend\requirements.txt
+
+Start Backend:
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+
+Start Frontend:
+npm run dev
+
+Check Backend Status:
+Visit http://127.0.0.1:8000/docs in browser
+
+View Backend Logs:
+Check the terminal window where backend is running
+
+
+================================================================================
+9. FILE LOCATIONS
+================================================================================
+
+Backend Code:
+- Main API: backend/app/main.py
+- Services: backend/app/services/
+  - parse.py (PDF/DOCX parsing)
+  - sections.py (section detection)
+  - keywords.py (keyword matching)
+  - scoring.py (score calculation)
+  - readability.py (readability analysis)
+  - format_audit.py (formatting checks)
+
+Dependencies:
+- backend/requirements.txt
+
+Configuration:
+- vite.config.ts (proxy settings)
+
+
+================================================================================
+💡 TIPS FOR BEST RESULTS
+================================================================================
+
+1. Use well-formatted PDF or DOCX resumes
+2. Provide detailed job descriptions for better keyword matching
+3. Keep the backend running while analyzing multiple resumes
+4. Check terminal for any error messages
+5. Visit http://127.0.0.1:8000/docs to see API documentation
+
+================================================================================
+🎉 YOU'RE ALL SET!
+================================================================================
+
+The real ATS analyzer is now ready to use. It will actually read and analyze
+your resumes, giving you genuine insights and actionable recommendations!
+
+For questions or issues, check the troubleshooting section above.
+
+Happy analyzing! 🚀
+================================================================================

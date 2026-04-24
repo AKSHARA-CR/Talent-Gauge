@@ -1,0 +1,42 @@
+{
+  "formatting": {
+    "weight": 0.2,
+    "rules": {
+      "standard_sections": [
+        "summary",
+        "experience",
+        "education",
+        "skills"
+      ],
+      "avoid_graphics": true,
+      "simple_formatting": true,
+      "readable_fonts": true,
+      "proper_spacing": true
+    }
+  },
+  "keywords": {
+    "weight": 0.4,
+    "rules": {
+      "role_specific_keywords": 0.6,
+      "action_verbs": 0.2,
+      "technical_skills": 0.2
+    }
+  },
+  "content_quality": {
+    "weight": 0.3,
+    "rules": {
+      "quantified_achievements": 0.4,
+      "relevant_experience": 0.4,
+      "education_match": 0.2
+    }
+  },
+  "length_and_structure": {
+    "weight": 0.1,
+    "rules": {
+      "optimal_length": "1-2 pages",
+      "bullet_points": true,
+      "reverse_chronological": true,
+      "contact_information": true
+    }
+  }
+}

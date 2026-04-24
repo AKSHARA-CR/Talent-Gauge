@@ -1,0 +1,36 @@
+{
+  "total_resumes": 962,
+  "categories": {
+    "Data Science": 40,
+    "Hr": 44,
+    "Advocate": 20,
+    "Arts": 36,
+    "Web Designing": 45,
+    "Mechanical Engineer": 40,
+    "Sales": 40,
+    "Health And Fitness": 30,
+    "Civil Engineer": 24,
+    "Java Developer": 84,
+    "Business Analyst": 28,
+    "Sap Developer": 24,
+    "Automation Testing": 26,
+    "Electrical Engineering": 30,
+    "Operations Manager": 40,
+    "Python Developer": 48,
+    "Devops Engineer": 55,
+    "Network Security Engineer": 25,
+    "Pmo": 30,
+    "Database": 33,
+    "Hadoop": 42,
+    "Etl Developer": 40,
+    "Dotnet Developer": 28,
+    "Blockchain": 40,
+    "Testing": 70
+  },
+  "last_updated": "2025-09-08T17:12:50.237489",
+  "quality_distribution": {
+    "high": 805,
+    "medium": 157,
+    "low": 0
+  }
+}
